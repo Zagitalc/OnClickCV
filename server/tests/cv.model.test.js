@@ -1,3 +1,4 @@
+require("./setup");
 const CV = require("../models/CV");
 
 describe("CV Model", () => {

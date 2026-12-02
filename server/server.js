@@ -129,7 +129,7 @@ if (config.nodeEnv === "production") {
         legacyHeaders: false
     });
 
-    app.get("*", clientFallbackLimiter, (req, res, next) => {
+    app.get("/{*path}", clientFallbackLimiter, (req, res, next) => {
         if (req.path.startsWith("/api/")) {
             return next();
         }

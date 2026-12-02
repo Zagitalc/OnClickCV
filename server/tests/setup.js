@@ -3,42 +3,26 @@ const mongoose = require("mongoose");
 
 let mongoServer;
 
-const shouldSkipDbSetup = () => process.env.SKIP_DB_SETUP === "1";
-
 beforeAll(async () => {
-    if (shouldSkipDbSetup()) {
-        return;
-    }
-
     mongoServer = await MongoMemoryServer.create({
-        instance: {
-            ip: "127.0.0.1",
-            port: 27018,
-            portGeneration: false
-        }
+        instance: { ip: "127.0.0.1", args: ["--nounixsocket"] }
     });
     await mongoose.connect(mongoServer.getUri());
-});
+}, 120_000);
 
 afterEach(async () => {
-    if (shouldSkipDbSetup()) {
+    if (mongoose.connection.readyState !== 1) {
         return;
     }
-
-    const collections = mongoose.connection.collections;
-    for (const key in collections) {
-        await collections[key].deleteMany({});
+    for (const collection of Object.values(mongoose.connection.collections)) {
+        await collection.deleteMany({});
     }
 });
 
 afterAll(async () => {
-    if (shouldSkipDbSetup()) {
-        return;
-    }
-
-    await mongoose.disconnect();
-
-    if (mongoServer) {
-        await mongoServer.stop();
+    try {
+        await mongoose.disconnect();
+    } finally {
+        await mongoServer?.stop();
     }
 });
