@@ -1,7 +1,6 @@
 const crypto = require("crypto");
 const fs = require("fs/promises");
 const path = require("path");
-const puppeteer = require("puppeteer-core");
 const { PDFDocument } = require("pdf-lib");
 const { config } = require("../config");
 
@@ -56,6 +55,7 @@ const renderPdf = async (htmlContent, { isCancelled = () => false } = {}) => {
 
     const operation = (async () => {
         await fs.mkdir(profilePath, { recursive: true, mode: 0o700 });
+        const { default: puppeteer } = await import("puppeteer-core");
         browser = await puppeteer.launch({
             executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || "/usr/bin/chromium",
             userDataDir: profilePath,

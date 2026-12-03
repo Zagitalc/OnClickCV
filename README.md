@@ -50,8 +50,9 @@ V3.1 introduces the new glass UX system and a single, coherent AI review journey
 
 Before starting, ensure you have the following installed on your machine:
 
-- **Node.js** (recommended v18+)
+- **Node.js 22.12 or later in the 22.x series** (required for the backend)
 - **npm** (comes with Node.js)
+- **Chromium or Chrome** for local PDF exports. Set `PUPPETEER_EXECUTABLE_PATH` to its executable if it is not at `/usr/bin/chromium`. Docker installs Chromium for you.
 - **Git** (optional but recommended)
 
 ## Quick Start

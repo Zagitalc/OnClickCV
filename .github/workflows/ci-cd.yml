@@ -16,9 +16,6 @@ on:
       - v4
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   test-and-build:
     name: Test and build (Node ${{ matrix.node-version }})
@@ -46,6 +43,7 @@ jobs:
         working-directory: client
 
       - name: Install server dependencies
+        if: matrix.node-version == '22.12.0'
         run: npm ci
         working-directory: server
 
@@ -54,6 +52,7 @@ jobs:
         working-directory: client
 
       - name: Run server tests
+        if: matrix.node-version == '22.12.0'
         run: npm test
         working-directory: server
 
@@ -66,6 +65,7 @@ jobs:
         working-directory: client
 
       - name: Audit server production dependencies
+        if: matrix.node-version == '22.12.0'
         run: npm audit --omit=dev --audit-level=high
         working-directory: server
 
