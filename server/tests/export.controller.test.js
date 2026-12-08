@@ -147,6 +147,26 @@ describe("exportController helpers", () => {
         expect(blocks[3].kind).toBe("numbered");
     });
 
+    it("preserves spaces around hyperlinks and between styled runs", () => {
+        const { runs } = htmlToWordBlocks(
+            '<p>Published the <a href="https://example.org/atlas">survey atlas</a> with <b>rail</b> <em>data</em>.</p>'
+        )[0];
+        const textRuns = [];
+        const collectText = (component) => {
+            if (component.rootKey === "w:externalHyperlink") {
+                component.options.children.forEach(collectText);
+                return;
+            }
+            if (component.rootKey === "w:t") {
+                textRuns.push(...component.root.filter((child) => typeof child === "string"));
+                return;
+            }
+            (Array.isArray(component.root) ? component.root : []).filter((child) => child && typeof child === "object").forEach(collectText);
+        };
+        runs.forEach(collectText);
+        expect(textRuns.join("")).toBe("Published the survey atlas with rail data.");
+    });
+
     it("converts quill html into multiple word paragraphs", () => {
         const paragraphs = quillHtmlToWordParagraphs(
             "<p>Line 1</p><p><em>Line 2</em></p><ul><li>Item A</li><li>Item B</li></ul>"

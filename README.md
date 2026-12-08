@@ -75,8 +75,8 @@ Navigate to the project directories and install the required dependencies:
 
 ```bash
 # Install backend and frontend dependencies
-cd server && npm install
-cd ../client && npm install
+cd server && npm ci
+cd ../client && npm ci
 
 # Back to project root
 cd ..

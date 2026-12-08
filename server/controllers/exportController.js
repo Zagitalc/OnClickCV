@@ -558,8 +558,12 @@ const parseInlineHtmlToWordRuns = (html, options = {}) => {
             return;
         }
 
-        const text = extractText(token);
-        if (!text || !text.trim()) {
+        // extractText trims the token; keep spaces that separate adjacent runs.
+        const content = extractText(token);
+        const text = content
+            ? `${/^\s/.test(token) ? " " : ""}${content}${/\s$/.test(token) ? " " : ""}`
+            : (/^\s+$/.test(token) ? " " : "");
+        if (!text) {
             return;
         }
 
