@@ -7,7 +7,9 @@ beforeAll(async () => {
     mongoServer = await MongoMemoryServer.create({
         instance: { ip: "127.0.0.1", args: ["--nounixsocket"] }
     });
-    await mongoose.connect(mongoServer.getUri());
+    // Jest 29 runs CommonJS tests in a VM without native dynamic import.
+    // Supply the same Node OS module the MongoDB driver imports at runtime.
+    await mongoose.connect(mongoServer.getUri(), { runtimeAdapters: { os: require("node:os") } });
 }, 120_000);
 
 afterEach(async () => {
